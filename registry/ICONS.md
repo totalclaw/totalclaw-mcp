@@ -10,7 +10,7 @@
 商标归各自厂商所有，本仓库不主张任何权利、也不转授权。
 如需下架某个图标，删掉对应条目目录下的 `icon.svg`/`icon.png`，再跑 `scripts/fetch_icons.py`（会同步剔掉记录）与 `scripts/gen_registry.py`。
 
-最后更新：2026-11-26
+最后更新：2026-12-07
 
 | 条目 | 文件 | 来源 URL | 抓取日期 |
 |---|---|---|---|
@@ -27,6 +27,7 @@
 | `fbs_connector` | `icon.png` | https://api2.u3w.com/favicon.ico | 2026-08-23 |
 | `finenter` | `icon.png` | https://resource.comein.cn/comein-files/img/default/favicon.ico | 2026-08-23 |
 | `flova` | `icon.png` | https://flova.tv/favicon-96x96.png | 2026-08-23 |
+| `flova_global` | `icon.png` | https://www.flova.ai/favicon-96x96.png | 2026-12-07 |
 | `gangtise_mcp` | `icon.png` | https://www.gangtise.com/favicon.png | 2026-08-23 |
 | `gaodun_job` | `icon.png` | https://res.gaodunwangxiao.com/tools/2026-07-21/15381072_029f8366-977b-42.png | 2026-08-23 |
 | `gongyi_open_mcp` | `icon.png` | https://ssl.gongyi.qq.com/favicon.ico | 2026-08-23 |
@@ -36,6 +37,7 @@
 | `kling_ai_plugin` | `icon.png` | https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/kling-homepage-aio/logo-180x180.png | 2026-08-23 |
 | `kling_ai_plugin_ai` | `icon.png` | https://s16-kling.klingai.com/kos/s101/nlav112918/kling-homepage-aio/logo-180x180.png | 2026-08-23 |
 | `kuaicha_search` | `icon.png` | https://www.kuaicha365.com/favicon.ico | 2026-08-23 |
+| `libtv` | `icon.png` | https://www.liblib.tv/pwa/libtv/apple-touch-icon-180.png?v=20261201 | 2026-12-07 |
 | `lingxing_mcp` | `icon.png` | https://www.lingxing.com/favicon.ico | 2026-08-23 |
 | `linkfox_product_selection` | `icon.png` | https://www.linkfox.com/favicon.ico | 2026-08-23 |
 | `morningstar` | `icon.png` | https://www.morningstar.cn/ssr-static/favicon.ico | 2026-08-23 |

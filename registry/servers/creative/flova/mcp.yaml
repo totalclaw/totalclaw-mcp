@@ -1,20 +1,26 @@
 # 由 scripts/import_vendor_mcp.py 生成——端点是厂商自有的 MCP 服务器，
 # 上游连接器 id: flova。人工修改后请同步递增 version。
+# 这是国内版：service.flova.tv（国内 CDN），授权页在 flova.tv —— 该站前端构建写死 isCnRegion: true，
+# 国内模式登录是微信 / 手机号 / 邮箱，人民币计费。国际版是独立条目 flova_global（service.flova.ai，
+# 美元计费，Google 登录），两边授权服务器各自独立。2026-12-07 拆分。
+# 注意：flova.tv 前端按浏览器时区（不是 IP）判断地区，时区不在中国大陆时会跨站跳到 www.flova.ai
+# 显示 Google 登录（URL 带 skip_redirect=1 可关掉）。国内用户时区是 Asia/Shanghai，看到的就是国内登录。
 manifest_version: 1
 requires_protocol_version: '>=1'
 tested_with: '>=0.63.72'
 name: flova
-display_name: Flova
+display_name: Flova（国内版）
 display_name_en: Flova
-version: 0.1.0
-description: Create, revise, review, and export professional videos with AI, from creative planning and
+version: 0.1.2
+description: Flova China (flova.tv accounts) — create, revise, review, and export professional videos with AI, from creative planning and
   storyboards to final delivery.
-description_zh: 使用 AI 创建、修改、审阅和导出专业视频，覆盖从创意与分镜到成片交付的完整流程。
+description_zh: Flova 国内版（flova.tv 账户）：使用 AI 创建、修改、审阅和导出专业视频，覆盖从创意与分镜到成片交付的完整流程。
 author: vendor
 category: creative
 tags:
 - creative
 - vendor
+- 国内版
 kind: mcp_server
 runtimes:
 - id: remote
@@ -30,7 +36,7 @@ security:
   scan_verdict: allow
   prompt_injection_findings: []
   osv: unscanned
-homepage: https://service.flova.tv
+homepage: https://flova.tv/zh-CN/
 examples:
 - 为这份产品介绍制作一条 30 秒的竖屏宣传视频
 - 继续完善我的 Flova 项目，先生成分镜供我确认

@@ -4,7 +4,7 @@
   "id_scheme": "<registry>/<category>/<name>",
   "source": "https://gitee.com/jlzdyx/totalclaw-mcp.git",
   "api_base": "https://mcp.taituai.com/api",
-  "generated_at": "2026-11-27T11:01:19Z",
+  "generated_at": "2026-12-07T11:37:10Z",
   "servers": [
     {
       "name": "agent_recall",
@@ -12208,20 +12208,21 @@
     {
       "name": "flova",
       "id": "totalclaw-mcp/creative/flova",
-      "display_name": "Flova",
+      "display_name": "Flova（国内版）",
       "display_name_en": "Flova",
-      "description": "Create, revise, review, and export professional videos with AI, from creative planning and storyboards to final delivery.",
-      "description_zh": "使用 AI 创建、修改、审阅和导出专业视频，覆盖从创意与分镜到成片交付的完整流程。",
-      "version": "0.1.0",
+      "description": "Flova China (flova.tv accounts) — create, revise, review, and export professional videos with AI, from creative planning and storyboards to final delivery.",
+      "description_zh": "Flova 国内版（flova.tv 账户）：使用 AI 创建、修改、审阅和导出专业视频，覆盖从创意与分镜到成片交付的完整流程。",
+      "version": "0.1.2",
       "author": "vendor",
-      "homepage": "https://service.flova.tv",
+      "homepage": "https://flova.tv/zh-CN/",
       "verified": true,
       "tested_with": ">=0.63.72",
       "category": "creative",
       "icon": "icon.png",
       "tags": [
         "creative",
-        "vendor"
+        "vendor",
+        "国内版"
       ],
       "kind": "mcp_server",
       "platforms": [
@@ -12299,8 +12300,8 @@
         },
         {
           "path": "mcp.yaml",
-          "sha256": "50347b69954bad23c84efd56a9e12ee89f08efcf0890c6ce7db015825a955806",
-          "size": 1227
+          "sha256": "a02844ef7f9ef79acfac48c14eecb18bad6e00f9e0dfb70f8d9752523630b9f2",
+          "size": 1944
         },
         {
           "path": "tools.json",
@@ -12308,7 +12309,76 @@
           "size": 20745
         }
       ],
-      "bundle_sha256": "25579759a5fb21b363622d3b3bd0c3622c3120ce96d40cba29e454e1e75411f6",
+      "bundle_sha256": "18b1a2ed22248514105ee1298e9080e2c64150a7ee61bb29d6e4baba32200e23",
+      "popularity": {
+        "score": 0
+      }
+    },
+    {
+      "name": "flova_global",
+      "id": "totalclaw-mcp/creative/flova_global",
+      "display_name": "Flova（国际版）",
+      "display_name_en": "Flova",
+      "description": "Flova international (flova.ai accounts) — create, revise, review, and export professional videos with AI, from creative planning and storyboards to final delivery.",
+      "description_zh": "Flova 国际版（flova.ai 账户）：使用 AI 创建、修改、审阅和导出专业视频，覆盖从创意与分镜到成片交付的完整流程。",
+      "version": "0.1.1",
+      "author": "vendor",
+      "homepage": "https://www.flova.ai",
+      "verified": true,
+      "tested_with": ">=0.63.72",
+      "category": "creative",
+      "icon": "icon.png",
+      "tags": [
+        "creative",
+        "vendor",
+        "国际版"
+      ],
+      "kind": "mcp_server",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "transports": [
+        "http"
+      ],
+      "launchers": [],
+      "runtimes": [
+        {
+          "id": "remote",
+          "type": "http",
+          "auth": "oauth",
+          "url": "https://service.flova.ai/api/mcp/"
+        }
+      ],
+      "requires_env": [],
+      "optional_env": [],
+      "tools_count": 0,
+      "tools": [],
+      "security": {
+        "scan_verdict": "allow",
+        "osv": "clean",
+        "prompt_injection_findings": []
+      },
+      "path": "registry/servers/creative/flova_global",
+      "raw_base": "https://gitee.com/jlzdyx/totalclaw-mcp/raw/master/registry/servers/creative/flova_global",
+      "git_sparse": {
+        "repo": "https://gitee.com/jlzdyx/totalclaw-mcp.git",
+        "subdir": "registry/servers/creative/flova_global"
+      },
+      "files": [
+        {
+          "path": "icon.png",
+          "sha256": "49b8f78a43839c205a9b426fc5120fdd3432c059bc9de56543ae9a809d056c18",
+          "size": 9998
+        },
+        {
+          "path": "mcp.yaml",
+          "sha256": "9d653f31fa0363420ab928e2113dcd598cac2dc3ccb4e76b73afbb850d625c59",
+          "size": 1605
+        }
+      ],
+      "bundle_sha256": "8bc5e87ccbc3dac9c9d3686a84b835d8bfe0038d11e9d10954374503c8a8ba8c",
       "popularity": {
         "score": 0
       }
@@ -12604,6 +12674,152 @@
         }
       ],
       "bundle_sha256": "73b2d2b94e6c1d7c6969f699af47a5fcf72ece0b2df6560aacc2cf46687fe99a",
+      "popularity": {
+        "score": 0
+      }
+    },
+    {
+      "name": "libtv",
+      "id": "totalclaw-mcp/creative/libtv",
+      "display_name": "LibTV",
+      "display_name_en": "LibTV",
+      "description": "Create videos with LibTV from chat — manage projects, upload media, run generation tasks and export results on your own LibTV account.",
+      "description_zh": "在对话里用 LibTV 创作视频：管理项目、上传素材、发起生成任务并导出成片，使用你本人的 LibTV 账户。",
+      "version": "0.1.3",
+      "author": "vendor",
+      "homepage": "https://www.liblib.tv",
+      "verified": true,
+      "tested_with": ">=0.63.72",
+      "category": "creative",
+      "icon": "icon.png",
+      "tags": [
+        "creative",
+        "vendor",
+        "视频",
+        "AI 视频"
+      ],
+      "kind": "mcp_server",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "transports": [
+        "http"
+      ],
+      "launchers": [],
+      "runtimes": [
+        {
+          "id": "remote",
+          "type": "http",
+          "auth": "oauth",
+          "url": "https://mcp.liblib.tv/mcp"
+        }
+      ],
+      "requires_env": [],
+      "optional_env": [],
+      "tools_count": 70,
+      "tools": [
+        "upload_ticket",
+        "upload_complete",
+        "generation_submit",
+        "task_status",
+        "task_cancel",
+        "export_readiness",
+        "export_video",
+        "edit_audio",
+        "prepare_video_selection",
+        "get_capabilities",
+        "update_project",
+        "create_project",
+        "doctor",
+        "list_projects",
+        "target_project",
+        "read_project_context",
+        "read_project",
+        "read_node",
+        "get_project_snapshot",
+        "read_script_v2",
+        "read_timeline",
+        "check_continuity",
+        "inspect_media",
+        "generate_video",
+        "manage_group",
+        "create_node",
+        "update_node",
+        "delete_node",
+        "edit_script_v2",
+        "apply_timeline_edit",
+        "edit_video_selection",
+        "get_video_selection_status",
+        "create_script_v2",
+        "create_screenplay",
+        "list_screenplays",
+        "read_screenplay",
+        "read_project_file",
+        "write_screenplay",
+        "get_web_operation_status",
+        "list_characters",
+        "get_character",
+        "list_voices",
+        "get_voice",
+        "save_character",
+        "register_voice",
+        "generate_character_style",
+        "design_voice",
+        "synthesize_speech",
+        "search_assets",
+        "get_asset",
+        "list_asset_folders",
+        "save_asset_from_node",
+        "apply_asset_to_canvas",
+        "manage_asset_folder",
+        "manage_asset",
+        "get_draft_video",
+        "promote_draft_video",
+        "prepare_project_delivery",
+        "search_models",
+        "get_model",
+        "upload_media",
+        "ask_followup_questions",
+        "get_agent_status",
+        "answer_agent_questions",
+        "resolve_agent_action",
+        "stop_agent_run",
+        "run_agent",
+        "steer_agent_run",
+        "show_generation_result",
+        "search_skill_templates"
+      ],
+      "security": {
+        "scan_verdict": "allow",
+        "osv": "clean",
+        "prompt_injection_findings": []
+      },
+      "path": "registry/servers/creative/libtv",
+      "raw_base": "https://gitee.com/jlzdyx/totalclaw-mcp/raw/master/registry/servers/creative/libtv",
+      "git_sparse": {
+        "repo": "https://gitee.com/jlzdyx/totalclaw-mcp.git",
+        "subdir": "registry/servers/creative/libtv"
+      },
+      "files": [
+        {
+          "path": "icon.png",
+          "sha256": "2ba8f72116379e11dbacb9fcb192bcd80fbe5b0283361df773b8b42d28532616",
+          "size": 1455
+        },
+        {
+          "path": "mcp.yaml",
+          "sha256": "91e4f7a054e2f1013c4264f41ea3e9886b86db019cf30cb877b04697c65b157d",
+          "size": 2342
+        },
+        {
+          "path": "tools.json",
+          "sha256": "193a4d9547bc764ac25ef8690c8fbb983a6bbab65d6ff9f7c3ab9601fb9d225f",
+          "size": 223802
+        }
+      ],
+      "bundle_sha256": "98a1866a5e8338aaf5d12d701c2277c979b23d80a08eb737ef07330649da9654",
       "popularity": {
         "score": 0
       }

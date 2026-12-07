@@ -64,6 +64,11 @@
     "file": "icon.png",
     "source": "https://flova.tv/favicon-96x96.png"
   },
+  "flova_global": {
+    "fetched_at": "2026-12-07",
+    "file": "icon.png",
+    "source": "https://www.flova.ai/favicon-96x96.png"
+  },
   "gangtise_mcp": {
     "fetched_at": "2026-08-23",
     "file": "icon.png",
@@ -108,6 +113,11 @@
     "fetched_at": "2026-08-23",
     "file": "icon.png",
     "source": "https://www.kuaicha365.com/favicon.ico"
+  },
+  "libtv": {
+    "fetched_at": "2026-12-07",
+    "file": "icon.png",
+    "source": "https://www.liblib.tv/pwa/libtv/apple-touch-icon-180.png?v=20261201"
   },
   "lingxing_mcp": {
     "fetched_at": "2026-08-23",

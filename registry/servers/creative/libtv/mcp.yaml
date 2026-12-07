@@ -1,0 +1,55 @@
+# 厂商自有的远程 MCP 端点（mcp.liblib.tv，OAuth 2.1 授权码 + PKCE，支持动态注册）。
+# 这就是国内版：解析到阿里云 cn-beijing API 网关（47.9x.x.x，北京），国内直连；
+# www.liblib.tv / www.libtv.com 是同一套后端。LiblibAI 官方插件目录
+# （github.com/liblib-ai/marketplace）也只列这一个生产地址，没有单独的海外 / 国内端点。
+# 2026-12-07 手工收录。人工修改后请同步递增 version。
+# scope 必须显式写：/.well-known/oauth-protected-resource/mcp 的 scopes_supported 是空数组，
+# 不写的话客户端会不带 scope 去授权，拿到的 token 可能什么都调不了。
+# 需要 agent 带上「配置的 scope 不被空选择冲掉」的修复（tools/mcp_oauth.py），否则 SDK 会把它覆盖成空串。
+# 工具清单要授权后才能列出：2026-12-07 用真实账户授权（拿到全部 6 个 scope）后探测，70 个工具。
+manifest_version: 1
+requires_protocol_version: '>=1'
+tested_with: '>=0.63.72'
+name: libtv
+display_name: LibTV
+display_name_en: LibTV
+version: 0.1.3
+description: Create videos with LibTV from chat — manage projects, upload media, run generation tasks and export results
+  on your own LibTV account.
+description_zh: 在对话里用 LibTV 创作视频：管理项目、上传素材、发起生成任务并导出成片，使用你本人的 LibTV 账户。
+author: vendor
+homepage: https://www.liblib.tv
+verified: true
+category: creative
+tags:
+- creative
+- vendor
+- 视频
+- AI 视频
+kind: mcp_server
+runtimes:
+- id: remote
+  type: http
+  url: https://mcp.liblib.tv/mcp
+  auth: oauth
+  oauth:
+    scope: libtv:account:read libtv:project:read libtv:project:write libtv:media:write libtv:task:write libtv:export:write
+requires_env: []
+optional_env: []
+defaults:
+  enabled: true
+  # 生成类调用耗时长：与 LiblibAI 官方插件（.mcp.json 的 tool_timeout_sec）一致
+  timeout: 1200
+examples:
+- 用 LibTV 新建一个项目，帮我做一条 15 秒的竖屏产品短片
+- 把这几张图片上传到 LibTV 当素材，生成一段转场视频
+- 查看我 LibTV 上进行中的生成任务，完成后导出成片
+tools:
+  probed_at: '2026-12-07T11:27:30Z'
+  probed_runtime: remote
+  count: 70
+  file: tools.json
+security:
+  scan_verdict: allow
+  osv: clean
+  prompt_injection_findings: []
