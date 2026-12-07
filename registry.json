@@ -4,7 +4,7 @@
   "id_scheme": "<registry>/<category>/<name>",
   "source": "https://gitee.com/jlzdyx/totalclaw-mcp.git",
   "api_base": "https://mcp.taituai.com/api",
-  "generated_at": "2026-12-07T11:37:10Z",
+  "generated_at": "2026-12-07T12:12:28Z",
   "servers": [
     {
       "name": "agent_recall",
@@ -12685,7 +12685,7 @@
       "display_name_en": "LibTV",
       "description": "Create videos with LibTV from chat — manage projects, upload media, run generation tasks and export results on your own LibTV account.",
       "description_zh": "在对话里用 LibTV 创作视频：管理项目、上传素材、发起生成任务并导出成片，使用你本人的 LibTV 账户。",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "author": "vendor",
       "homepage": "https://www.liblib.tv",
       "verified": true,
@@ -12810,8 +12810,8 @@
         },
         {
           "path": "mcp.yaml",
-          "sha256": "91e4f7a054e2f1013c4264f41ea3e9886b86db019cf30cb877b04697c65b157d",
-          "size": 2342
+          "sha256": "ee11797b8887851ed352f17bc1b39ff6774216a3aeb1d7275ea73b62d5e3b84e",
+          "size": 2718
         },
         {
           "path": "tools.json",
@@ -12819,7 +12819,7 @@
           "size": 223802
         }
       ],
-      "bundle_sha256": "98a1866a5e8338aaf5d12d701c2277c979b23d80a08eb737ef07330649da9654",
+      "bundle_sha256": "83832fa6ecd308348d1a209a7ccb144a09729506173fa5738f07b147bb55a470",
       "popularity": {
         "score": 0
       }

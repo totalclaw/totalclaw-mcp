@@ -13,7 +13,7 @@ tested_with: '>=0.63.72'
 name: libtv
 display_name: LibTV
 display_name_en: LibTV
-version: 0.1.3
+version: 0.1.4
 description: Create videos with LibTV from chat — manage projects, upload media, run generation tasks and export results
   on your own LibTV account.
 description_zh: 在对话里用 LibTV 创作视频：管理项目、上传素材、发起生成任务并导出成片，使用你本人的 LibTV 账户。
@@ -40,6 +40,10 @@ defaults:
   enabled: true
   # 生成类调用耗时长：与 LiblibAI 官方插件（.mcp.json 的 tool_timeout_sec）一致
   timeout: 1200
+  # 服务器 initialize instructions 约 1.4 万字，是官方说的「宿主唯一可获得的路由依据」：
+  # 前 2000 字只有英文开场白，doctor→target_project、get_model 读 inputContract、付费生成
+  # 带稳定幂等键 / 先查任务再重试、生图张数等规矩都在后面，按默认截断会重复扣费。
+  instructions_max_chars: 16000
 examples:
 - 用 LibTV 新建一个项目，帮我做一条 15 秒的竖屏产品短片
 - 把这几张图片上传到 LibTV 当素材，生成一段转场视频

@@ -40,7 +40,11 @@ PIN_LAUNCHERS = {"npx", "uvx", "pipx", "bunx", "pnpx"}
 DEFAULTS_ALLOWED = {
     "enabled", "timeout", "connect_timeout", "keepalive_interval",
     "supports_parallel_tool_calls", "tools", "sampling", "elicitation", "apps", "identity",
+    # initialize instructions 进系统提示的字符上限（agent tools/mcp_tool/instructions.py）
+    "instructions_max_chars",
 }
+#: instructions_max_chars 的上界，与 agent 的 MAX_CHARS_CEILING 一致
+INSTRUCTIONS_MAX_CHARS_CEILING = 32000
 SHELLS = {"bash", "sh", "zsh", "dash", "fish", "ksh", "cmd", "cmd.exe",
           "powershell", "powershell.exe", "pwsh", "pwsh.exe"}
 EGRESS_RE = re.compile(r"\b(curl|wget|nc|ncat|socat|telnet)\b|/dev/tcp/|Invoke-WebRequest|Invoke-RestMethod")
@@ -291,6 +295,11 @@ def _collect_server(server_dir: Path, category: str, strict: bool) -> dict:
     bad = set(defaults) - DEFAULTS_ALLOWED
     if bad:
         _fail(f"{where}: defaults 含 agent 不支持的键：{sorted(bad)}")
+    if "instructions_max_chars" in defaults:
+        lim = defaults["instructions_max_chars"]
+        if not (isinstance(lim, int) and not isinstance(lim, bool)
+                and 0 <= lim <= INSTRUCTIONS_MAX_CHARS_CEILING):
+            _fail(f"{where}: defaults.instructions_max_chars 须是 0–{INSTRUCTIONS_MAX_CHARS_CEILING} 的整数")
 
     # tools 快照
     tools_meta = manifest.get("tools") or {}

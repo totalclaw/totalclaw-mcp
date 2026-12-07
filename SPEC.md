@@ -91,7 +91,9 @@ requires_env:
 
 ### 2.4 `defaults` — 原样并入 `mcp_servers.<name>` 的非传输字段
 
-只允许 agent 已支持的键：`enabled` `timeout` `connect_timeout` `keepalive_interval` `supports_parallel_tool_calls` `tools{include,exclude,resources,prompts}` `sampling{…}` `elicitation{…}` `apps{…}` `identity`。`tools.include/exclude` 使用**原始**工具名（过滤发生在加 `mcp__` 前缀之前）。
+只允许 agent 已支持的键：`enabled` `timeout` `connect_timeout` `keepalive_interval` `supports_parallel_tool_calls` `tools{include,exclude,resources,prompts}` `sampling{…}` `elicitation{…}` `apps{…}` `identity` `instructions_max_chars`。`tools.include/exclude` 使用**原始**工具名（过滤发生在加 `mcp__` 前缀之前）。
+
+`instructions_max_chars`：服务器在 `initialize` 里下发的 instructions 进系统提示的字符上限，缺省 2000，可放宽到 32000，0 表示不进提示（需 agent 带 2026-12-07 的 instructions 上限改动；老 agent 会在安装时丢掉这个键，不会报错）。只给把整套调用规矩写在 instructions 里、截断后会出错的服务器放宽 —— 放进系统提示的是第三方文本，每轮对话都占上下文；放宽后照样过注入扫描。例：`libtv` 的 instructions 约 1.4 万字，防重复扣费的规矩在 2000 字之后。
 
 ### 2.5 `tools` — 探测快照（CI 生成，人工不要手改）
 
