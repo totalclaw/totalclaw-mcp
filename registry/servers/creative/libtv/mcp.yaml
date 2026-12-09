@@ -2,7 +2,7 @@
 # 这就是国内版：解析到阿里云 cn-beijing API 网关（47.9x.x.x，北京），国内直连；
 # www.liblib.tv / www.libtv.com 是同一套后端。LiblibAI 官方插件目录
 # （github.com/liblib-ai/marketplace）也只列这一个生产地址，没有单独的海外 / 国内端点。
-# 2026-12-07 手工收录。人工修改后请同步递增 version。
+# 2026-12-07 手工收录。人工修改后请同步递增 version。0.1.5：加 runtimes.signin（授权前先登录网站）。
 # scope 必须显式写：/.well-known/oauth-protected-resource/mcp 的 scopes_supported 是空数组，
 # 不写的话客户端会不带 scope 去授权，拿到的 token 可能什么都调不了。
 # 需要 agent 带上「配置的 scope 不被空选择冲掉」的修复（tools/mcp_oauth.py），否则 SDK 会把它覆盖成空串。
@@ -13,7 +13,7 @@ tested_with: '>=0.63.72'
 name: libtv
 display_name: LibTV
 display_name_en: LibTV
-version: 0.1.4
+version: 0.1.5
 description: Create videos with LibTV from chat — manage projects, upload media, run generation tasks and export results
   on your own LibTV account.
 description_zh: 在对话里用 LibTV 创作视频：管理项目、上传素材、发起生成任务并导出成片，使用你本人的 LibTV 账户。
@@ -34,6 +34,14 @@ runtimes:
   auth: oauth
   oauth:
     scope: libtv:account:read libtv:project:read libtv:project:write libtv:media:write libtv:task:write libtv:export:write
+  # 授权页 www.liblib.tv/mcp/authorize 在网站登录过期时不会跳去登录：还显示浏览器里缓存的旧账号，
+  # 点「允许」没反应或回调后保存失败（2026-12-08 实测）。所以授权前先引导用户登录网站。
+  signin:
+    url: https://www.liblib.tv
+    label_zh: 先登录 LibTV 网站
+    label_en: Sign in to LibTV first
+    note_zh: 授权前请先在浏览器里打开 liblib.tv 并登录（右上角显示头像，而不是「注册/登录」）。没登录时授权页可能还显示旧账号，点「允许」会没反应。
+    note_en: Before authorizing, open liblib.tv in your browser and sign in (the top right should show your avatar, not “注册/登录”). If you are signed out, the authorization page may still show an old account and clicking “允许” (Allow) does nothing.
 requires_env: []
 optional_env: []
 defaults:

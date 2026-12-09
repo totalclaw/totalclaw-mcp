@@ -60,6 +60,7 @@ registry/servers/<category>/<name>/
 | `auth` | http | `none` \| `header` \| `oauth`。`header` → 安装器生成 `headers.Authorization: Bearer ${MCP_<NAME>_API_KEY}`；`oauth` → 写 `auth: oauth`，装后需 `totalclaw mcp login <name>` |
 | `headers` | http | 额外请求头（值可含 `${VAR}`）；不要把 `Authorization` 写死在这里，用 `auth: header` |
 | `oauth` | http | `auth: oauth` 时可选：`{scope, client_name}`；企业 BYO 端点用 `{authorize_endpoint, token_endpoint, client_id, scopes}`（必须 https） |
+| `signin` | http | `auth: oauth` 时可选：授权前要先在厂商网站登录的提示，`{url, label_zh, label_en, note_zh, note_en}`（url 必须 https）。会原样进索引 `runtimes[].signin`，客户端在「授权」前显示提示和「先登录」入口。用于厂商授权页在用户没登录时不会自己引导登录（例如还显示旧账号、点「允许」没反应）的情况。放在 runtime 上而不是 `oauth` 里：`oauth` 会整块写进 agent 配置。 |
 | `hosted` | http | `true` 表示这是平台托管端点（M3） |
 
 **禁止**：`command` 为 `bash/sh/zsh/cmd/powershell/pwsh` 且 `args` 含 `curl/wget/nc/socat/telnet` —— agent `mcp_security` 会拒绝连接。

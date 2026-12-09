@@ -4,7 +4,7 @@
   "id_scheme": "<registry>/<category>/<name>",
   "source": "https://gitee.com/jlzdyx/totalclaw-mcp.git",
   "api_base": "https://mcp.taituai.com/api",
-  "generated_at": "2026-12-07T12:12:28Z",
+  "generated_at": "2026-12-09T02:01:22Z",
   "servers": [
     {
       "name": "agent_recall",
@@ -12685,7 +12685,7 @@
       "display_name_en": "LibTV",
       "description": "Create videos with LibTV from chat — manage projects, upload media, run generation tasks and export results on your own LibTV account.",
       "description_zh": "在对话里用 LibTV 创作视频：管理项目、上传素材、发起生成任务并导出成片，使用你本人的 LibTV 账户。",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "author": "vendor",
       "homepage": "https://www.liblib.tv",
       "verified": true,
@@ -12713,7 +12713,14 @@
           "id": "remote",
           "type": "http",
           "auth": "oauth",
-          "url": "https://mcp.liblib.tv/mcp"
+          "url": "https://mcp.liblib.tv/mcp",
+          "signin": {
+            "url": "https://www.liblib.tv",
+            "label_zh": "先登录 LibTV 网站",
+            "label_en": "Sign in to LibTV first",
+            "note_zh": "授权前请先在浏览器里打开 liblib.tv 并登录（右上角显示头像，而不是「注册/登录」）。没登录时授权页可能还显示旧账号，点「允许」会没反应。",
+            "note_en": "Before authorizing, open liblib.tv in your browser and sign in (the top right should show your avatar, not “注册/登录”). If you are signed out, the authorization page may still show an old account and clicking “允许” (Allow) does nothing."
+          }
         }
       ],
       "requires_env": [],
@@ -12810,8 +12817,8 @@
         },
         {
           "path": "mcp.yaml",
-          "sha256": "ee11797b8887851ed352f17bc1b39ff6774216a3aeb1d7275ea73b62d5e3b84e",
-          "size": 2718
+          "sha256": "5a9354337db6f4ed9e8c772889d2f2540d49eba9b5f1a72cb15e19e45dcc4b59",
+          "size": 3622
         },
         {
           "path": "tools.json",
@@ -12819,7 +12826,7 @@
           "size": 223802
         }
       ],
-      "bundle_sha256": "83832fa6ecd308348d1a209a7ccb144a09729506173fa5738f07b147bb55a470",
+      "bundle_sha256": "ae2a0071687ab8c5182ebdc59a7239c6e2fa3a05db0b6ee752c9f4085e975a3f",
       "popularity": {
         "score": 0
       }

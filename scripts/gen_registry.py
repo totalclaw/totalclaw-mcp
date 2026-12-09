@@ -230,6 +230,15 @@ def _validate_runtime(rt: dict, where: str, strict: bool) -> dict:
             for k in ("authorize_endpoint", "token_endpoint"):
                 if k in oa and not str(oa[k]).startswith("https://"):
                     _fail(f"{where}: runtime {rid} oauth.{k} 必须 https")
+        signin = rt.get("signin")
+        if signin is not None:
+            if auth != "oauth" or not isinstance(signin, dict):
+                _fail(f"{where}: runtime {rid} signin 只用于 auth: oauth，且必须是对象")
+            if not str(signin.get("url") or "").startswith("https://"):
+                _fail(f"{where}: runtime {rid} signin.url 必须 https")
+            extra = set(signin) - {"url", "label_zh", "label_en", "note_zh", "note_en"}
+            if extra:
+                _fail(f"{where}: runtime {rid} signin 不认识的键 {sorted(extra)}")
     return rt
 
 
@@ -364,6 +373,8 @@ def _collect_server(server_dir: Path, category: str, strict: bool) -> dict:
                 "auth": rt.get("auth"), "hosted": rt.get("hosted"),
                 # 客户端拿它去重（与内置目录、与已添加的连接器比包名 / 地址），不必为每条再拉 mcp.yaml
                 "package": _runtime_package(rt), "url": rt.get("url") if rt["type"] == "http" else None,
+                # 授权前要先在厂商网站登录：客户端在「授权」按钮前提示并给出登录入口（见 SPEC runtimes.signin）
+                "signin": rt.get("signin"),
             }.items() if v is not None}
             for rt in runtimes
         ],
